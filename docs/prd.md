@@ -10,14 +10,18 @@ A comprehensive AI-powered disaster management and early warning web platform th
 
 ### 1.3 Target Users
 - Emergency management agencies
-- Government disaster response teams\n- General public seeking disaster awareness\n- Researchers and academic institutions\n- NGOs and humanitarian organizations\n
-## 2. Core Features
+- Government disaster response teams
+- General public seeking disaster awareness
+- Researchers and academic institutions
+- NGOs and humanitarian organizations
 
-### 2.1 Leaflet.js Map Integration with MarkerCluster (Mandatory Core)
-- Interactive world map with real-time disaster visualization using Leaflet.js
+## 2. Core Features
+\n### 2.1 Leaflet.js Map Integration with MarkerCluster (Mandatory Core)\n- Interactive world map with real-time disaster visualization using Leaflet.js
 - MarkerCluster plugin for handling dense marker areas
-- Color-coded disaster markers by severity level:\n  - Earthquakes: Circle markers colored by magnitude (green for low, yellow for medium, orange for high, red for severe)
-  - Wildfires: Orange markers\n  - Weather-related disasters: Color-coded by risk level
+- Color-coded disaster markers by severity level:
+  - Earthquakes: Circle markers colored by magnitude (green for low, yellow for medium, orange for high, red for severe)
+  - Wildfires: Orange markers
+  - Weather-related disasters: Color-coded by risk level
 - Clickable markers displaying popups with:
   - Disaster type and severity rating
   - Precise location coordinates
@@ -28,22 +32,28 @@ A comprehensive AI-powered disaster management and early warning web platform th
   - Flood-affected zones
   - Cyclone trajectory paths
   - Wildfire boundaries
-- Satellite view mode with heatmap overlays\n- Custom map styling matching the platform theme
+- Satellite view mode with heatmap overlays
+- Custom map styling matching the platform theme
 
-### 2.2 Live Data Sources Integration\n\n#### 2.2.1 USGS Earthquake API (Real-Time)
+### 2.2 Live Data Sources Integration
+\n#### 2.2.1 USGS Earthquake API (Real-Time)
 - API Endpoint: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson
-- Data Extraction:\n  - Magnitude\n  - Location name
+- Data Extraction:
+  - Magnitude
+  - Location name
   - Latitude and longitude
   - Timestamp
-- Display Method:\n  - Circle markers on map
+- Display Method:
+  - Circle markers on map
   - Color coding based on magnitude value
-  - Popup shows complete earthquake details
-  - 'Check Risk' button triggers detailed risk analysis
+  - Popup shows complete earthquake details\n  - 'Check Risk' button triggers detailed risk analysis
 - Update Frequency: Real-time polling every 30 seconds
 \n#### 2.2.2 OpenWeatherMap API (Real-Time Weather Data)
-- API Endpoint (Dynamic): https://api.openweathermap.org/data/2.5/weather?lat={LAT}&lon={LON}&units=metric&appid=API_KEY\n- Data Extraction:
+- API Endpoint (Dynamic): https://api.openweathermap.org/data/2.5/weather?lat={LAT}&lon={LON}&units=metric&appid=API_KEY
+- Data Extraction:
   - Rainfall value (for flood prediction)
-  - Wind speed (for cyclone prediction)\n  - Temperature and humidity\n  - Weather conditions
+  - Wind speed (for cyclone prediction)
+  - Temperature and humidity\n  - Weather conditions
 - Risk Level Calculation:
   - Flood Risk: Based on rainfall intensity (Low/Medium/High)
   - Cyclone Risk: Based on wind speed (Low/Medium/High)
@@ -57,15 +67,38 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - API Endpoint: https://firms.modaps.eosdis.nasa.gov/api/area/country/csv or https://firms.modaps.eosdis.nasa.gov/api/country
 - Data Extraction:
   - Fire coordinates (latitude/longitude)
-  - Fire intensity\n  - Detection timestamp
-  - Confidence level
+  - Fire intensity
+  - Detection timestamp\n  - Confidence level
 - Display Method:
   - Orange markers for active fire locations
   - Popup shows fire details and intensity
   - Boundary polygons for large wildfire areas
 - Update Frequency: Real-time updates as available from NASA
 
-### 2.3 AI Prediction Engine
+### 2.3 Live Disaster Monitoring Buttons
+- **Live Wildfire Monitoring Button**:\n  - Prominent button in the main navigation bar or map control panel
+  - When clicked, triggers real-time fetch from NASA FIRMS API using provided API key
+  - Displays all active wildfires on the map with orange markers
+  - Shows loading indicator during data fetch
+  - Updates wildfire markers with latest data
+  - Button label: 'View Live Wildfires' with fire icon
+  - Visual feedback: Button highlights when wildfire layer is active
+
+- **Live Cyclone Monitoring Button**:\n  - Prominent button in the main navigation bar or map control panel\n  - When clicked, triggers real-time fetch from OpenWeatherMap API for cyclone/storm data
+  - Displays active cyclones with trajectory paths and wind speed indicators
+  - Shows cyclone category and movement direction
+  - Updates cyclone data with latest information
+  - Button label: 'View Live Cyclones' with storm icon
+  - Visual feedback: Button highlights when cyclone layer is active
+
+- **Button Behavior**:
+  - Toggle functionality: Click to show/hide specific disaster layer
+  - Auto-refresh: Data updates every 5 minutes when layer is active
+  - Counter badge: Shows number of active events
+  - Tooltip on hover: Displays last update timestamp
+  - Mobile-responsive: Accessible on all device sizes
+
+### 2.4 AI Prediction Engine
 - Machine learning-based disaster risk forecasting
 - Future disaster probability maps with confidence intervals
 - Dynamic trend graphs showing rising or decreasing risk patterns
@@ -73,19 +106,22 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - Historical pattern analysis for predictive modeling
 - Integration with OpenWeatherMap data for flood and cyclone predictions
 
-### 2.4 Real-Time Alerting System
+### 2.5 Real-Time Alerting System
 - Multi-channel notifications: SMS, Email, Push notifications
 - Red-flag critical alerts for severe events
 - Auto-refreshing live data board (30-second intervals)
 - Customizable alert preferences by disaster type and location
-- Alert history log with timestamps\n\n### 2.5 Dashboard Pages
+- Alert history log with timestamps\n\n### 2.6 Dashboard Pages
 \n#### Home Page
 - Live global disaster overview map
 - Active disaster counter by type
-- Recent alerts feed\n- Quick access to critical resources\n\n#### Analytics Page
+- Recent alerts feed
+- Quick access to critical resources
+- Live monitoring buttons for wildfires and cyclones
+
+#### Analytics Page
 - Interactive heatmaps showing disaster frequency
-- Severity distribution charts
-- AI prediction visualizations
+- Severity distribution charts\n- AI prediction visualizations
 - Comparative analysis graphs
 - Statistical trends over time
 
@@ -98,8 +134,7 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - Emergency contact directory by region
 - Shelter locator with map routing
 - Evacuation route planner
-- First aid guidelines
-- Emergency kit checklists
+- First aid guidelines\n- Emergency kit checklists
 
 #### Disaster Encyclopedia
 - Comprehensive disaster type definitions
@@ -108,37 +143,37 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - Historical case studies
 - Infographics and educational content
 
-### 2.6 User Interaction Features
+### 2.7 User Interaction Features
 - Global search bar for city/region lookup
 - Click any map region to view:\n  - Historical disaster statistics
   - Risk assessment scores
   - Past event timeline
 - Advanced filtering system:\n  - By disaster type (earthquake, flood, cyclone, tsunami, landslide, wildfire)
-  - By severity level
-  - By date range
+  - By severity level\n  - By date range
   - By continent/country
 - Bookmarking favorite locations
 - Share alerts via social media
-\n### 2.7 Citizen Reporting System
-- Disaster reporting form with fields:\n  - Disaster type selection
+\n### 2.8 Citizen Reporting System
+- Disaster reporting form with fields:
+  - Disaster type selection
   - Location picker (map integration)
   - Photo upload capability
   - Description text area
   - Contact information (optional)
 - Report verification workflow\n- Community-sourced data integration
-
-### 2.8 Emergency Shelter Locator
+\n### 2.9 Emergency Shelter Locator
 - Map-based shelter search
 - Real-time capacity information
 - Turn-by-turn navigation routing
 - Shelter amenities listing
 - Contact information for each facility
 
-### 2.9 User Authentication
+### 2.10 User Authentication
 - Login/Signup pages with JWT-based authentication
 - User profile management
 - Saved preferences and alert settings
-- Notification history\n\n### 2.10 Admin Panel
+- Notification history
+\n### 2.11 Admin Panel
 - Alert management dashboard
 - Event creation and editing
 - User report moderation
@@ -149,12 +184,13 @@ A comprehensive AI-powered disaster management and early warning web platform th
 ## 3. Data Integration\n
 ### 3.1 Live API Sources
 - USGS (United States Geological Survey) - Real-time earthquake data
-- OpenWeatherMap API - Real-time weather, rainfall, and wind data
+- OpenWeatherMap API - Real-time weather, rainfall, wind data, and cyclone information
 - NASA FIRMS (Fire Information for Resource Management System) - Real-time wildfire data
 \n### 3.2 Data Flow Architecture
 - Real-time API polling at configurable intervals:\n  - USGS: Every 30 seconds
   - OpenWeatherMap: Every 5 minutes
   - NASA FIRMS: Real-time as available
+- On-demand data fetching triggered by live monitoring buttons
 - Data normalization and standardization layer
 - MongoDB storage for historical data
 - Redis caching for frequently accessed data
@@ -162,14 +198,12 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - AI model processing pipeline for predictions
 
 ## 4. System Architecture
-
-### 4.1 Recommended Tech Stack
+\n### 4.1 Recommended Tech Stack
 \n**Frontend:**
 - React.js with Hooks\n- Redux for state management
 - Leaflet.js for map rendering
 - React-Leaflet for React integration
-- Leaflet.markercluster for marker clustering
-- Chart.js / D3.js for data visualization\n- Tailwind CSS for styling
+- Leaflet.markercluster for marker clustering\n- Chart.js / D3.js for data visualization\n- Tailwind CSS for styling
 - Framer Motion for animations
 
 **Backend:**
@@ -204,8 +238,8 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - ShelterLocator (emergency shelter finder)
 - AdminDashboard (management interface)
 - RiskAssessmentModal ('Check Risk' feature)
-
-## 5. Design Style\n
+- LiveMonitoringButton (wildfire and cyclone monitoring controls)
+\n## 5. Design Style\n
 ### 5.1 Visual Theme
 - Futuristic cyber-tech aesthetic with professional clean layout
 - Primary colors: Deep navy blue (#0A1929) background with neon blue (#00D9FF) and neon green (#00FF88) accents
@@ -217,8 +251,9 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - Rounded corners: 12px border-radius for cards and panels
 - Subtle shadows: Multi-layer box-shadows for depth perception
 - Gradient accents: Linear gradients on buttons and headers using brand colors
-- Icon style: Outlined modern icons with consistent2px stroke width
+- Icon style: Outlined modern icons with consistent 2px stroke width
 - Chart styling: Dark-themed with glowing data points and gradient fills
+- Button styling: Neon glow effect on hover, pulsing animation for active monitoring buttons
 
 ### 5.3 Layout Design
 - Responsive grid system: Desktop (1200px+), Tablet (768px-1199px), Mobile (320px-767px)
@@ -226,13 +261,14 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - Card-based content organization with expandable panels
 - Fixed header with transparent background blur
 - Floating action buttons for quick access features
+- Live monitoring buttons positioned in map control panel for easy access
 
-### 5.4 Interactive Elements
-- Hover states: Brightness increase and scale transform (1.05x)
+### 5.4 Interactive Elements\n- Hover states: Brightness increase and scale transform (1.05x)
 - Loading states: Skeleton screens with shimmer effects
 - Error states: Red accent (#FF4444) with clear error messages
 - Success states: Green accent with checkmark animations
 - Tooltips: Dark background with white text, arrow pointers
+- Active state indicators: Glowing border for enabled monitoring layers
 
 ## 6. Leaflet.js Map Implementation Details
 
@@ -249,10 +285,12 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - Heatmap layer for risk visualization
 - Multiple base layer options (Street/Satellite/Terrain)
 - Circle markers with dynamic radius based on severity
+- Layer control for toggling wildfire and cyclone overlays
 
 ### 6.3 Marker Customization
 - Earthquake markers: Circle markers with color gradient based on magnitude
 - Wildfire markers: Custom orange flame icons
+- Cyclone markers: Spiral storm icons with directional arrows
 - Weather markers: Dynamic icons based on risk level
 - Cluster icons: Show count with color indicating highest severity in cluster
 \n### 6.4 Performance Optimization
@@ -261,24 +299,28 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - Marker clustering to reduce DOM elements
 - Debounced map event handlers
 - Efficient GeoJSON processing
+- Conditional layer rendering based on button toggle state
 
 ## 7. Additional Requirements
 
-### 7.1 Performance\n- Page load time under 3 seconds\n- Map rendering under 2 seconds
+### 7.1 Performance\n- Page load time under 3 seconds
+- Map rendering under 2 seconds
 - Real-time data updates every 30 seconds
 - Smooth60fps animations
-\n### 7.2 Accessibility
+- Button-triggered API calls complete within 2 seconds
+
+### 7.2 Accessibility
 - WCAG 2.1 AA compliance
 - Keyboard navigation support
 - Screen reader compatibility
 - High contrast mode option
+- Accessible button labels and ARIA attributes
 \n### 7.3 Security
-- HTTPS encryption
-- JWT token expiration and refresh
+- HTTPS encryption\n- JWT token expiration and refresh
 - Input sanitization and validation
 - Rate limiting on API endpoints
 - CORS policy configuration
-- Secure API key management
+- Secure API key management (environment variables)
 
 ### 7.4 Scalability
 - Horizontal scaling capability
@@ -299,6 +341,7 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - Predicted disaster map visualizations
 - Infographic-style system summary
 - User flow diagrams
+- Button interaction mockups
 
 ### 8.3 Technical Specifications
 - Detailed tech stack justification
@@ -306,5 +349,4 @@ A comprehensive AI-powered disaster management and early warning web platform th
 - Data model definitions
 - Deployment architecture plan
 - Testing strategy outline
-
-This platform is designed to be a comprehensive, production-ready solution suitable for university-level seminars, hackathon presentations, and real-world disaster management applications.
+\nThis platform is designed to be a comprehensive, production-ready solution suitable for university-level seminars, hackathon presentations, and real-world disaster management applications.
