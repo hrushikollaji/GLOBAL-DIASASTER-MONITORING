@@ -4,11 +4,14 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Search, TrendingUp, AlertTriangle, Activity, Flame, Waves } from "lucide-react";
 import { DisasterMap } from "@/components/map/DisasterMap";
+import { EmergencyAlert } from "@/components/emergency/EmergencyAlert";
+import { EmergencyContacts } from "@/components/emergency/EmergencyContacts";
 import { fetchEarthquakes, type EarthquakeData } from "@/lib/disasterApis";
 import { severityColors, formatTimestamp } from "@/lib/disasterUtils";
 
 export default function Home() {
   const [recentEarthquakes, setRecentEarthquakes] = useState<EarthquakeData[]>([]);
+  const [criticalAlerts, setCriticalAlerts] = useState<EarthquakeData[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [stats, setStats] = useState({
     total: 0,
@@ -22,17 +25,19 @@ export default function Home() {
       const earthquakes = await fetchEarthquakes();
       setRecentEarthquakes(earthquakes.slice(0, 10));
       
+      const critical = earthquakes.filter(e => e.magnitude >= 5.5);
+      setCriticalAlerts(critical.slice(0, 3));
+      
       setStats({
         total: earthquakes.length,
         active: earthquakes.filter(e => e.magnitude >= 4).length,
-        critical: earthquakes.filter(e => e.magnitude >= 5.5).length,
+        critical: critical.length,
         monitoring: earthquakes.filter(e => e.magnitude < 4).length,
       });
     };
 
     loadData();
     
-    // Refresh every 5 minutes
     const interval = setInterval(loadData, 5 * 60 * 1000);
     
     return () => clearInterval(interval);
@@ -53,6 +58,21 @@ export default function Home() {
             Real-time tracking from USGS, NASA FIRMS, and OpenWeatherMap APIs
           </p>
         </div>
+
+        {criticalAlerts.length > 0 && (
+          <div className="mb-6 space-y-4">
+            {criticalAlerts.map((alert) => (
+              <EmergencyAlert
+                key={alert.id}
+                title={`Magnitude ${alert.magnitude.toFixed(1)} Earthquake`}
+                message={`A significant earthquake has been detected. Stay alert and follow safety protocols. Depth: ${alert.depth.toFixed(1)} km.`}
+                severity={alert.magnitude >= 7 ? 'critical' : 'high'}
+                location={alert.location}
+                emergencyNumbers={['911', '112', '1078']}
+              />
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
           <Card className="glass-card">
@@ -112,6 +132,10 @@ export default function Home() {
           </Card>
         </div>
 
+        <div className="mb-6">
+          <EmergencyContacts />
+        </div>
+
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
           <div className="xl:col-span-2 space-y-6">
             <DisasterMap />
@@ -140,10 +164,10 @@ export default function Home() {
                     </Badge>
                   </div>
                   <div className="p-3 rounded-lg border border-border">
-                    <h4 className="font-semibold text-sm mb-1">OpenWeatherMap</h4>
-                    <p className="text-xs text-muted-foreground">Weather & risk data</p>
+                    <h4 className="font-semibold text-sm mb-1">GDACS Cyclones</h4>
+                    <p className="text-xs text-muted-foreground">Tropical storm tracking</p>
                     <Badge variant="outline" className="mt-2 text-xs">
-                      🔑 API Key Needed
+                      ✅ Live
                     </Badge>
                   </div>
                 </div>
