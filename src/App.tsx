@@ -3,6 +3,8 @@ import { Toaster } from '@/components/ui/sonner';
 import routes from './routes';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
+import { NotificationCenter } from '@/components/emergency/NotificationCenter';
+import { RealTimeAlertManager } from '@/components/emergency/RealTimeAlertManager';
 
 const App = () => {
   return (
@@ -23,6 +25,8 @@ const App = () => {
         </main>
         <Footer />
         <Toaster />
+        <NotificationCenter />
+        <RealTimeAlertManager />
       </div>
     </Router>
   );
